@@ -1,0 +1,178 @@
+/* The timers' home page: Twinklecove's dusk sky without the cove, with a card for each timer. */
+:root {
+  --ink: #2f2468;
+  --night: #2f3f6e;
+  --royal: #30258c;
+  --cream: #fff7e8;
+  --soft: #c9cdf6;
+  --pink: #ff3d9a;
+  --dusk: #8a92e2;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #261a78; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cream);
+  font-family: "Quicksand", system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* The sky stays put while the cards scroll over it, so the page never runs past the painting.
+   The color layer shifts the painting's pink lower half to periwinkle, as on twinklecove.com. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, transparent 30%, #4b47b8 52%, #7078d6 78%, var(--dusk) 100%),
+    url("art/sky.jpg") center top / cover no-repeat;
+  background-blend-mode: color, normal;
+  pointer-events: none;
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("art/stars-sparkle.svg"), url("art/stars-mid.svg"), url("art/stars-tiny.svg");
+  background-position: 60px 30px, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, rgba(0, 0, 0, 0.5) 48%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 25%, rgba(0, 0, 0, 0.5) 48%, transparent 72%);
+}
+
+.twinkle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--cream);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.twinkle:nth-child(odd) {
+  width: 8px;
+  height: 8px;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-family: "Grandstander", sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #dfe3fb;
+  font-size: 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ink);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(20, 14, 70, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.card:hover { transform: translateY(-3px); }
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 22px 24px;
+  text-align: center;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Grandstander", sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.card p {
+  margin: 6px 0 18px;
+  color: var(--soft);
+  font-size: 18px;
+}
+
+.go {
+  margin-top: auto;
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: white;
+  font-family: "Grandstander", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 0 #9c1a5f;
+}
+
+footer {
+  padding: 0 24px 28px;
+  text-align: center;
+  color: var(--night);
+  font-size: 15px;
+}
+
+footer a {
+  color: var(--royal);
+  font-weight: 700;
+}
+
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  main { padding-top: 40px; }
+  h1 { font-size: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle { animation: none; opacity: 0.7; }
+  .card { transition: none; }
+}
